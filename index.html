@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .b.f{background:var(--ink);color:var(--bg)}
 .b.f:hover{background:transparent;color:var(--ink)}
 .menu{all:unset;display:none;cursor:pointer;font:500 .78rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:900px){.links{display:none}.menu{display:inline-block}
+@media(max-width:1060px){.links{display:none}.menu{display:inline-block}
  header.open .links{display:flex;position:absolute;left:0;right:0;top:3.9rem;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:.5rem clamp(1.2rem,4vw,2.5rem) 1rem}
  header.open .links a{padding:.6rem 0;border-top:1px solid var(--line);color:var(--ink)}}
 @media(max-width:560px){.bar .b{display:none}}
@@ -158,7 +158,7 @@ section{padding:clamp(4rem,8vw,6.5rem) 0;border-bottom:1px solid var(--line)}
 <body>
 <header id="hd"><div class="wrap bar">
   <a class="mono-mark" href="#top">J.S.B.</a>
-  <nav class="links" id="links"><a href="#work" data-de="Projekte">Work</a><a href="#experience" data-de="Erfahrung">Experience</a><a href="#map" data-de="Karte">Map</a><a href="#publications" data-de="Publikationen">Publications</a><a href="#skills" data-de="Kompetenzen">Skills</a><a href="#contact" data-de="Kontakt">Contact</a></nav>
+  <nav class="links" id="links"><a href="#news" data-de="Aktuelles">News</a><a href="#work" data-de="Projekte">Work</a><a href="#experience" data-de="Erfahrung">Experience</a><a href="#map" data-de="Karte">Map</a><a href="#publications" data-de="Publikationen">Publications</a><a href="#skills" data-de="Kompetenzen">Skills</a><a href="#contact" data-de="Kontakt">Contact</a></nav>
   <div class="lang" role="group" aria-label="Language"><button id="bEN" aria-pressed="true">EN</button><button id="bDE" aria-pressed="false">DE</button></div>
   <a class="b" href="Jai_Sachin_Baskar_CV.pdf" download data-de="Lebenslauf ↓">CV ↓</a>
   <a class="b f" href="#contact">Email</a>
@@ -173,9 +173,9 @@ section{padding:clamp(4rem,8vw,6.5rem) 0;border-bottom:1px solid var(--line)}
     <p class="intro" data-de="Ich studiere Cybersecurity im Master an der Universität des Saarlandes. Zuletzt habe ich am IIT Gandhinagar untersucht, wie sich Sicherheits- und Datenschutzrisiken in App-Rezensionen erkennen lassen. Davor habe ich an Hardware-Sicherheit gearbeitet.">I'm a master's student in Cybersecurity at Saarland University. Most recently, at IIT Gandhinagar, I worked on detecting security and privacy risks in app reviews. Before that, I worked on hardware security.</p>
     <div class="hcta">
       <a class="b f" href="#work" data-de="Projekte">Selected work</a>
-      <a class="b" href="https://github.com/jaisachinb" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="b" href="https://scholar.google.com/citations?user=L_qzpc8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar ↗</a>
-      <a class="b" href="https://linkedin.com/in/jaisachin" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="b" href="https://github.com/jaisachinb" target="_blank" rel="noopener">GitHub ↓</a>
+      <a class="b" href="https://scholar.google.com/citations?user=L_qzpc8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar ↓</a>
+      <a class="b" href="https://linkedin.com/in/jaisachin" target="_blank" rel="noopener">LinkedIn ↓</a>
     </div>
   </div>
   <dl class="facts">
@@ -187,6 +187,17 @@ section{padding:clamp(4rem,8vw,6.5rem) 0;border-bottom:1px solid var(--line)}
 </div>
 
 <div class="tick" aria-hidden="true"><div><span>Machine learning</span>·<span>Security</span>·<span>Privacy</span>·<span>Measurement</span>·<span>Saarbrücken</span>·<span>Machine learning</span>·<span>Security</span>·<span>Privacy</span>·<span>Measurement</span>·<span>Saarbrücken</span>·<span>Machine learning</span>·<span>Security</span>·<span>Privacy</span>·<span>Measurement</span>·<span>Saarbrücken</span>·</div></div>
+
+<section id="news"><div class="wrap">
+  <div class="sh"><span class="lbl" data-de="Aktuelles">News</span><h2 data-r data-de="Aktuelles.">News.</h2></div>
+  <div class="xp" data-r>
+    <!-- Newest first. To add an update, copy one row and put it at the top. -->
+    <div class="r"><span class="lbl" data-de="Okt 2026">Oct 2026</span><div><h3 data-de="Masterstudium Cybersecurity begonnen">Started my M.Sc. in Cybersecurity</h3><p data-de="Universität des Saarlandes, Saarbrücken">Saarland University, Saarbrücken</p></div></div>
+    <div class="r"><span class="lbl" data-de="Okt 2026">Oct 2026</span><div><h3 data-de="Forschungspraktikum am IIT Gandhinagar abgeschlossen">Finished my research internship at IIT Gandhinagar</h3><p data-de="Sicherheits- und Datenschutzrisiken in App-Rezensionen, Paper in Vorbereitung">Security and privacy risks in app reviews, paper in preparation</p></div></div>
+    <div class="r"><span class="lbl">2026</span><div><h3 data-de="Paper auf der IEEE ICOEI 2026">Paper at IEEE ICOEI 2026</h3><p data-de="Deep Learning zur Erkennung intrakranieller Blutungen in CT-Scans, Erstautor">Deep learning for intracranial haemorrhage detection in CT scans, first author</p></div></div>
+    <div class="r"><span class="lbl">2025</span><div><h3 data-de="Best Paper Award auf der IEEE ICCCIT 2025">Best Paper Award at IEEE ICCCIT 2025</h3><p data-de="UART-basierte Schlüsselauthentifizierung für logik-verriegelte Systeme, Patent angemeldet">UART-based key authentication for logic-locked systems, patent filed</p></div></div>
+  </div>
+</div></section>
 
 <section id="work"><div class="wrap">
   <div class="sh"><span class="lbl" data-de="Projekte">Selected work</span><h2 data-r data-de="Ausgewählte Projekte.">Selected work.</h2></div>
