@@ -144,10 +144,11 @@ const bitS = Array.from({ length: 8 }, () => { const b = new THREE.Sprite(new TH
 const M = 16 * 9, sigP = new Float32Array(M * 3), sigC = new Float32Array(M * 3), sigG = new THREE.BufferGeometry(); sigG.setAttribute('position', new THREE.BufferAttribute(sigP, 3)); sigG.setAttribute('color', new THREE.BufferAttribute(sigC, 3));
 const sig = new THREE.Points(sigG, new THREE.PointsMaterial({ size: .21, map: spot, vertexColors: true, transparent: true, depthWrite: false })); sig.frustumCulled = false; chip.add(sig);
 
-/* ---------- one app, two stores ---------- */
+/* ---------- two stores, every square is 1% of the apps found in both (87% conflict) ---------- */
 const phones = new THREE.Group(); scene.add(phones);
-const APP = [['Location', 'Standort', 1, 0], ['Contacts', 'Kontakte', 0, 0], ['Photos', 'Fotos', 1, 1], ['Purchases', 'Käufe', 0, 1], ['Device ID', 'Geräte-ID', 1, 0]];
-const PH = 3.5, PW = 1.75, rowY = i => PH * (.5 - (.335 + i * .132));
+const same = new Set(); while (same.size < 13) same.add(Math.floor(rnd() * 100));
+let cmp = 0;
+const PH = 3.5, PW = 1.75;
 const shape = (w, h, q) => { const p = new THREE.Shape(); p.moveTo(-w / 2 + q, -h / 2); p.lineTo(w / 2 - q, -h / 2); p.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + q); p.lineTo(w / 2, h / 2 - q); p.quadraticCurveTo(w / 2, h / 2, w / 2 - q, h / 2); p.lineTo(-w / 2 + q, h / 2); p.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - q); p.lineTo(-w / 2, -h / 2 + q); p.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + q, -h / 2); return p; };
 const phoneGeo = new THREE.ExtrudeGeometry(shape(PW + .1, PH + .1, .2), { depth: .12, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 3, curveSegments: 12 });
 const phone = [0, 1].map(k => {
@@ -155,37 +156,19 @@ const phone = [0, 1].map(k => {
   const b = new THREE.Mesh(phoneGeo, new THREE.MeshStandardMaterial({ color: '#3a3646', roughness: .3, metalness: .8 })); b.position.z = -.16;
   const f = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); f.position.z = .001 + .0; g.add(b, f); g.position.x = k ? 1.26 : -1.26; phones.add(g); return { g, c, t };
 });
+const mixC = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(lerp(v, b[i], t))).join() + ')';
 function drawPhones() {
   const d = de(); phone.forEach(({ c, t }, k) => {
-    const g = c.getContext('2d'), w = 700, h = 1400; g.fillStyle = '#f1eff5'; g.fillRect(0, 0, w, h); g.fillStyle = '#16131d'; g.font = '700 54px "Mona Sans",Arial'; g.fillText(k ? 'App Store' : 'Google Play', 56, 130);
-    g.fillStyle = '#7f93e6'; g.beginPath(); g.roundRect(56, 190, 130, 130, 28); g.fill(); g.fillStyle = '#16131d'; g.font = '650 46px "Mona Sans",Arial'; g.fillText(d ? 'Beispiel-App' : 'Example app', 214, 244); g.fillStyle = '#625c6c'; g.font = '400 38px "Mona Sans",Arial'; g.fillText(d ? 'Erfasste Daten' : 'Data collected', 214, 300);
-    APP.forEach((a, i) => { const y = (.335 + i * .132) * h, bad = a[2] !== a[3], v = a[2 + k]; g.fillStyle = bad ? '#ffd9ce' : '#d5f1ea'; g.beginPath(); g.roundRect(36, y - 74, w - 72, 148, 20); g.fill(); g.fillStyle = '#16131d'; g.font = '600 46px "Mona Sans",Arial'; g.fillText(a[d ? 1 : 0], 70, y + 16); g.textAlign = 'right'; g.font = '700 46px "Mona Sans",Arial'; g.fillStyle = bad ? '#b5341a' : '#0b6b5d'; g.fillText(v ? (d ? 'Ja' : 'Yes') : (d ? 'Nein' : 'No'), w - 70, y + 16); g.textAlign = 'left'; });
+    const g = c.getContext('2d'), w = 700, h = 1400; g.fillStyle = '#f1eff5'; g.fillRect(0, 0, w, h); g.fillStyle = '#16131d'; g.font = '700 66px "Mona Sans",Arial'; g.fillText(k ? 'App Store' : 'Google Play', 50, 190);
+    g.fillStyle = '#625c6c'; g.font = '400 42px "Mona Sans",Arial'; g.fillText(d ? 'Angaben zum Datenschutz' : 'Privacy labels', 50, 258);
+    for (let i = 0; i < 100; i++) {
+      const x = 50 + (i % 10) * 60.6, y = 360 + Math.floor(i / 10) * 92, q = ease(clamp(cmp * 2 - (i % 10) * .07 - Math.floor(i / 10) * .035)), ok = same.has(i);
+      g.save(); g.translate(x + 27, y + 27); if (!ok) g.rotate(q * (k ? .5 : -.5)); g.fillStyle = mixC([176, 170, 190], ok ? [38, 150, 130] : [232, 86, 52], q); g.beginPath(); g.roundRect(-24, -24, 48, 48, 11); g.fill(); g.restore();
+    }
     t.needsUpdate = true;
   });
 }
 drawPhones(); document.fonts && document.fonts.load('700 46px "Mona Sans"').then(drawPhones).catch(() => {});
-const bridge = APP.map((a, i) => { const bad = a[2] !== a[3], m = new THREE.Mesh(new THREE.BoxGeometry(1, bad ? .035 : .02, .02), new THREE.MeshBasicMaterial({ color: bad ? HOT : OK })); m.position.set(0, rowY(i), .02); phones.add(m); return m; });
-
-/* ---------- the same 100 apps in two stores ---------- */
-const pairs = new THREE.Group(); scene.add(pairs);
-const tile = new THREE.BoxGeometry(.29, .29, .07), tm = () => new THREE.MeshStandardMaterial({ color: '#fff', roughness: .45, metalness: 0 });
-const play = new THREE.InstancedMesh(tile, tm(), 100), ios = new THREE.InstancedMesh(tile, tm(), 100); play.frustumCulled = ios.frustumCulled = false; pairs.add(play, ios);
-const lp = new Float32Array(600), lc = new Float32Array(600), lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.BufferAttribute(lc, 3));
-const links = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .75 })); links.frustumCulled = false; pairs.add(links);
-const same = new Set(); while (same.size < 13) same.add(Math.floor(rnd() * 100)); // 87 of 100 conflict
-const jit = Array.from({ length: 100 }, () => [rnd(), rnd(), rnd()]), neutral = new THREE.Color('#8f8aa3'), mc = new THREE.Color(), mo = new THREE.Object3D(); let cmp = 0;
-function drawPairs() {
-  for (let i = 0; i < 100; i++) {
-    const x = (i % 10 - 4.5) * .37, y = (4.5 - Math.floor(i / 10)) * .37, ok = same.has(i), local = clamp(cmp * 1.9 - (i % 10) * .09), k = ease(local), t = ok ? 0 : k;
-    mc.copy(neutral).multiplyScalar(.75 + jit[i][0] * .5).lerp(ok ? OK : HOT, k).multiplyScalar(1 + .7 * k);
-    [[ios, -1], [play, 1]].forEach(([m, d], j) => {
-      const X = x * .92 - d * 1.98, z = d * -.55 - d * t * .1 + d * t * jit[i][1] * -.35; mo.position.set(X, y, z); mo.rotation.set(0, 0, t * d * (.25 + jit[i][2] * .5)); mo.scale.setScalar(1 - t * .12); mo.updateMatrix(); m.setMatrixAt(i, mo.matrix); m.setColorAt(i, mc);
-      lp.set([X, y, z], i * 6 + j * 3); lc.set([...[mc.r, mc.g, mc.b].map(v => v * (.16 + .14 * k))], i * 6 + j * 3);
-    });
-  }
-  [play, ios].forEach(m => { m.instanceMatrix.needsUpdate = true; m.instanceColor.needsUpdate = true; }); lg.attributes.position.needsUpdate = lg.attributes.color.needsUpdate = true;
-}
-drawPairs();
 
 /* ---------- globe ---------- */
 const globe = new THREE.Group(); scene.add(globe);
@@ -224,15 +207,15 @@ const STEP = .2, FLY = .75;
 function drawKey() {
   const d = de(); bitB.forEach((b, i) => { b.textContent = bits[i]; b.setAttribute('aria-pressed', !!bits[i]); b.setAttribute('aria-label', 'Bit ' + (i + 1) + ': ' + bits[i]); });
   keyMsg.className = 'msg ' + (phase === 'ok' ? 'ok' : phase === 'bad' ? 'bad' : '');
-  keyMsg.textContent = { idle: d ? 'Gesperrt. Ohne Schlüssel gibt der Chip nur Unsinn aus.' : 'Locked. Without a key, the chip only outputs garbage.', sending: d ? 'Der Schlüssel geht Bit für Bit über UART hinein.' : 'The key goes in over UART, one bit at a time.', bad: d ? 'Falscher Schlüssel. Die Ausgabe bleibt unbrauchbar, der Besitzer bekommt einen Alarm.' : 'Wrong key. The output stays useless and the owner gets an alert.', ok: d ? 'Schlüssel akzeptiert. Der Chip arbeitet korrekt.' : 'Key accepted. The chip now works correctly.' }[phase];
+  keyMsg.textContent = { idle: d ? 'Gesperrt. Der Chip wartet auf den Schlüssel.' : 'Locked. The chip is waiting for the key.', sending: d ? 'Der Schlüssel wird über UART übertragen.' : 'The key is sent over UART.', bad: d ? 'Falscher Schlüssel. Der Versuch wird in Echtzeit gemeldet.' : 'Wrong key. The attempt is reported in real time.', ok: d ? 'Schlüssel authentifiziert. Das Design ist entsperrt.' : 'Key authenticated. The design is unlocked.' }[phase];
 }
 function send() { held.fill(null); phase = 'sending'; sentAt = 0; drawKey(); }
 bitB.forEach((b, i) => b.addEventListener('click', () => { bits[i] ^= 1; held.fill(null); phase = 'idle'; drawKey(); }));
 $('#keySend').addEventListener('click', send);
 $('#keyLoad').addEventListener('click', () => { KEY.forEach((b, i) => bits[i] = b); send(); });
-let many = false; const vB = [$('#v1'), $('#v100')];
-function drawCmp() { vB.forEach((b, i) => b.setAttribute('aria-pressed', !!i === many)); $('#cmpMsg').textContent = many ? (de() ? 'Bei 87 von 100 Apps widersprechen sich die Angaben.' : 'For 87 of 100 apps, the two stores say different things.') : (de() ? 'Gleiche App, drei Widersprüche: Standort, Käufe und Geräte-ID.' : 'Same app, three conflicts: location, purchases and device ID.'); }
-vB.forEach((b, i) => b.addEventListener('click', () => { many = !!i; drawCmp(); }));
+let cmpOn = false; const cmpB = $('#cmp');
+function drawCmp() { cmpB.setAttribute('aria-pressed', cmpOn); $('#cmpMsg').textContent = cmpOn ? (de() ? '87 % haben widersprüchliche Labels.' : '87% have conflicting labels.') : (de() ? 'Jedes Quadrat steht für 1 % der Apps, die es in beiden Stores gibt.' : 'Each square stands for 1% of the apps found in both stores.'); }
+cmpB.addEventListener('click', () => { cmpOn = !cmpOn; drawCmp(); });
 const sw = { decoy: false, power: false }, swMsg = $('#swMsg');
 function drawSw() {
   ['decoy', 'power'].forEach(k => $('#sw-' + k).setAttribute('aria-pressed', sw[k])); const d = de();
@@ -281,7 +264,7 @@ function place(el, i, show) {
   tmp.copy(V[i]).multiplyScalar(R * 1.03).applyEuler(globe.rotation); const front = tmp.z > .35; tmp.project(cam);
   const x = (tmp.x + 1) / 2 * W, y = (1 - tmp.y) / 2 * H; el.style.transform = `translate(${x}px,${y}px)`; el.style.opacity = show && front ? 1 : 0;
 }
-const storeTags = $$('.stt'); let mix = 0;
+
 let T = 0, last = performance.now(), fresh = true;
 function frame(now) {
   requestAnimationFrame(frame);
@@ -311,11 +294,9 @@ function frame(now) {
 
   // points
   pu.uG.value = cur.g; pu.uT.value = T; pu.uP.value.set(ptr.sx * -.5, ptr.sy * .5);
-  // label audit: one app on two phones, or a hundred apps
-  mix = lerp(mix, many ? 1 : 0, still ? 1 : 1 - Math.exp(-dt * 4)); const one = cur.pr * (1 - ease(clamp(mix * 1.6))), all = cur.pr * ease(clamp(mix * 1.6 - .6));
-  phones.visible = one > .01; if (phones.visible) { phones.scale.setScalar(one * (small() ? 1.12 : 1.28)); phones.rotation.set(.04 + ptr.sy * .1, -.05 + ptr.sx * .26 + Math.sin(T * .4) * .05, 0); phones.position.y = Math.sin(T * .8) * .04; phone.forEach((p, i) => p.g.rotation.y = i ? -.24 : .24); const grow = clamp((one - .75) * 4); bridge.forEach((b, i) => { const q = still ? 1 : clamp(grow * 2.4 - i * .28); b.scale.x = Math.max(.001, .84 * q); b.position.x = -.42 * (1 - q); }); }
-  pairs.visible = all > .01; if (pairs.visible) { const c = lerp(cmp, all > .9 ? 1 : 0, still ? 1 : 1 - Math.exp(-dt * 2.6)); if (Math.abs(c - cmp) > .0004) { cmp = c; drawPairs(); } pairs.scale.setScalar(Math.max(.001, all * .69)); pairs.rotation.set(.2 + ptr.sy * .12, -.38 + ptr.sx * .3 + Math.sin(T * .3) * .05, 0); } else if (cmp) { cmp = 0; drawPairs(); }
-  storeTags.forEach((el, i) => { tmp.set(i ? -1.98 : 1.98, 2.2, i ? -.55 : .55).multiplyScalar(.69).applyEuler(pairs.rotation).project(cam); el.style.transform = `translate(${(tmp.x + 1) / 2 * W}px,${(1 - tmp.y) / 2 * H}px) translateX(-50%)`; el.style.opacity = all > .9 ? 1 : 0; });
+  // label audit
+  const one = cur.pr; phones.visible = one > .01;
+  if (phones.visible) { const c = still ? +cmpOn : clamp(cmp + (cmpOn ? dt : -dt) * .8); if (c !== cmp) { cmp = c; drawPhones(); } phones.scale.setScalar(one * (small() ? 1.12 : 1.28)); phones.rotation.set(.04 + ptr.sy * .1, -.05 + ptr.sx * .26 + Math.sin(T * .4) * .05, 0); phones.position.y = Math.sin(T * .8) * .04; phone.forEach((p, i) => p.g.rotation.y = i ? -.24 : .24); }
   // globe
   const gw = cur.g; globe.visible = gw > .02;
   if (globe.visible) {
