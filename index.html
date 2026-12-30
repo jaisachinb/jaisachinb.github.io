@@ -77,6 +77,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 .sec{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:1.6rem 4rem;padding-top:clamp(4rem,8vw,7.5rem);padding-bottom:clamp(4rem,8vw,7.5rem)}#record section+section .sec{padding-top:0}
 #record h2{font-size:clamp(1.9rem,3.3vw,3.2rem);line-height:1;font-weight:740;font-stretch:113%;letter-spacing:-.03em}
 .rows .r{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.1rem 1.5rem;padding:1.15rem 0;border-top:1px solid var(--line)}.rows h3{font-size:1.25rem;line-height:1.3;font-weight:650}.when,.rows p{color:var(--soft)}.rows .org{color:inherit}.when{line-height:1.65rem;font-variant-numeric:tabular-nums}
+/* timelines: one straight line, oldest left, newest right; on small screens it runs down, newest on top */
+#record section{scroll-margin-top:6rem}#news{scroll-margin-top:0!important}
+.full{grid-template-columns:minmax(0,1fr);gap:2.2rem}
+.tl{position:relative;display:flex;flex-direction:row-reverse}.tl::before{content:"";position:absolute;background:#16131d;left:0;right:0;top:2.55rem;height:2px;transform-origin:left}
+.tl li{flex:1 1 0;position:relative;padding:0 1.3rem 0 0}.tl li:first-child{padding-right:0}.tl li::before{content:"";position:absolute;left:0;top:2.05rem;width:1.05rem;height:1.05rem;border-radius:50%;background:#eceaf0;border:2px solid #16131d}
+.tl .when{display:block;height:1.65rem;white-space:nowrap}.tl li>div{padding-top:2.3rem}.tl h3{font-size:1.22rem;line-height:1.25;font-weight:650;text-wrap:balance}.tl p{color:var(--soft);margin-top:.3rem;line-height:1.45}.tl .org{color:inherit}
+#education .tl li:first-child::before{background:#16131d}
+.js .tl::before{transform:scaleX(0);transition:transform 1.5s cubic-bezier(.3,0,.2,1)}.js .tl.on::before{transform:none}
+@media(max-width:1199px){.tl{flex-direction:column;gap:1.9rem}.tl::before{left:.46rem;right:auto;top:.4rem;bottom:0;width:2px;height:auto;transform-origin:top}.js .tl::before{transform:scaleY(0)}.tl li,.tl li:first-child{padding:0 0 0 2.1rem}.tl li::before{top:.3rem}.tl li>div{padding-top:.15rem}.tl p{max-width:38rem}}
 .pubs li{padding:1.15rem 0;border-top:1px solid var(--line);color:var(--soft)}cite{font-style:normal;color:#16131d;font-weight:650;font-size:1.2rem;line-height:1.32;display:block;text-wrap:pretty}.pubs strong{color:var(--ok)}
 .body .sub{color:inherit;margin-top:1.6rem}.pat{padding:.5rem 0;color:var(--soft)}.body h3.sub{font-size:1.02rem;font-weight:650}
 .skills div{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.1rem 1.5rem;padding:1.1rem 0;border-top:1px solid var(--line)}.skills dt{font-weight:650}.skills dd{font-size:1.08rem}
@@ -103,7 +112,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
 <canvas id="scene" aria-hidden="true"></canvas>
 <header class="bar" id="hd"><div class="wrap">
   <a class="home" href="#top">Jai Sachin Baskar</a>
-  <nav class="links" id="links"><a href="#work" data-de="Projekte">Work</a><a href="#map" data-de="Karte">Map</a><a href="#news" data-de="Aktuelles">News</a><a href="#experience" data-de="Erfahrung">Experience</a><a href="#publications" data-de="Publikationen">Publications</a><a href="#skills" data-de="Kompetenzen">Skills</a><a href="#contact" data-de="Kontakt">Contact</a></nav>
+  <nav class="links" id="links"><a href="#work" data-de="Projekte">Work</a><a href="#map" data-de="Karte">Map</a><a href="#news" data-de="Aktuelles">News</a><a href="#education" data-de="Ausbildung">Education</a><a href="#experience" data-de="Erfahrung">Experience</a><a href="#publications" data-de="Publikationen">Publications</a><a href="#skills" data-de="Kompetenzen">Skills</a><a href="#contact" data-de="Kontakt">Contact</a></nav>
   <div class="lang" role="group" aria-label="Language"><button id="bEN" aria-pressed="true">EN</button><button id="bDE" aria-pressed="false">DE</button></div>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" data-de="Menü">Menu</button>
 </div></header>
@@ -173,18 +182,28 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
   </div>
 </div></section>
 
-<section id="experience"><div class="wrap sec">
-  <h2 data-de="Ausbildung und Erfahrung">Education and experience</h2>
+<section id="education"><div class="wrap sec full">
+  <h2 data-de="Ausbildung">Education</h2>
   <div class="body">
-    <div class="rows">
-      <div class="r"><span class="when" data-de="2026 – heute">2026 – now</span><div><h3>M.Sc. Cybersecurity</h3><p class="org" data-de="Universität des Saarlandes, Saarbrücken">Saarland University, Saarbrücken</p><p data-de="Masterstudium bis Jul 2028">Master's programme until Jul 2028</p></div></div>
-      <div class="r"><span class="when" data-de="Mai–Okt 2026">May–Oct 2026</span><div><h3>Research Intern</h3><p class="org" data-de="IIT Gandhinagar, Indien">IIT Gandhinagar, India</p><p data-de="Privacy-Label-Audit über 2.400+ Apps und Risikoerkennung in 28 Mio. App-Rezensionen">Privacy-label audit across 2,400+ apps and risk detection in 28M app reviews</p></div></div>
-      <div class="r"><span class="when">Apr–Sep 2025</span><div><h3>Research Intern</h3><p class="org" data-de="University of Queensland, Brisbane, Australien">University of Queensland, Brisbane, Australia</p><p data-de="Angreiferökonomie von Hardware-Gegenmaßnahmen">Attacker economics of hardware countermeasures</p></div></div>
-      <div class="r"><span class="when" data-de="Sep–Dez 2024">Sep–Dec 2024</span><div><h3>Research Intern</h3><p class="org" data-de="HEC Paris, Frankreich">HEC Paris, France</p><p data-de="Fehleranalyse von BERT-Modellen, 85 % Genauigkeit">Error analysis of BERT models, 85% accuracy</p></div></div>
-      <div class="r"><span class="when">Jan–Jul 2024</span><div><h3>Research Intern</h3><p class="org" data-de="University of Sydney, Australien">University of Sydney, Australia</p><p data-de="Automatisierte Audit-Tools: Vertrauen, Risiko, Verantwortlichkeit">Automated auditing tools: trust, risk and accountability</p></div></div>
-      <div class="r"><span class="when" data-de="Mai–Nov 2023">May–Nov 2023</span><div><h3>Research Intern</h3><p class="org" data-de="IIIT Kottayam, Indien">IIIT Kottayam, India</p><p data-de="Manipulationserkennende FPGA-Authentifizierung">Tamper-aware FPGA authentication</p></div></div>
-      <div class="r"><span class="when">2022–2026</span><div><h3 data-de="B.Tech Informatik, Studentischer Forscher">B.Tech CSE, Student Researcher</h3><p class="org" data-de="SRM Institute of Science and Technology, Chennai, Indien">SRM Institute of Science and Technology, Chennai, India</p><p data-de="GPA 8,66/10, Bachelorarbeit 10/10. Deep Learning für CT-Bildgebung und Sensorfusion.">GPA 8.66/10, thesis 10/10. Deep learning for CT imaging and sensor fusion.</p></div></div>
-    </div>
+    <ol class="tl">
+      <li><span class="when" data-de="Okt 2026 – heute">Oct 2026 – now</span><div><h3>M.Sc. Cybersecurity</h3><p class="org" data-de="Universität des Saarlandes, Saarbrücken">Saarland University, Saarbrücken</p><p data-de="Masterstudium bis Jul 2028">Master's programme until Jul 2028</p></div></li>
+      <li><span class="when">Jan 2023 – Sep 2024</span><div><h3 data-de="Programmierung und Data Science">Programming and Data Science</h3><p class="org" data-de="IIT Madras, Chennai, Indien">IIT Madras, Chennai, India</p><p data-de="32 zusätzliche Credits neben dem B.Tech">32 additional credits alongside the B.Tech</p></div></li>
+      <li><span class="when" data-de="Jun 2022 – Mai 2026">Jun 2022 – May 2026</span><div><h3 data-de="B.Tech Informatik">B.Tech Computer Science and Engineering</h3><p class="org" data-de="SRM Institute of Science and Technology, Chennai, Indien">SRM Institute of Science and Technology, Chennai, India</p><p data-de="GPA 8,66/10, Bachelorarbeit 10/10">GPA 8.66/10, thesis 10/10</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap sec full">
+  <h2 data-de="Berufserfahrung">Work experience</h2>
+  <div class="body">
+    <ol class="tl">
+      <li><span class="when" data-de="Mai–Okt 2026">May–Oct 2026</span><div><h3>Research Intern</h3><p class="org" data-de="IIT Gandhinagar, Indien">IIT Gandhinagar, India</p><p data-de="Privacy-Label-Audit über 2.400+ Apps und Risikoerkennung in 28 Mio. App-Rezensionen">Privacy-label audit across 2,400+ apps and risk detection in 28M app reviews</p></div></li>
+      <li><span class="when">Apr–Sep 2025</span><div><h3>Research Intern</h3><p class="org" data-de="University of Queensland, Brisbane, Australien">University of Queensland, Brisbane, Australia</p><p data-de="Angreiferökonomie von Hardware-Gegenmaßnahmen">Attacker economics of hardware countermeasures</p></div></li>
+      <li><span class="when" data-de="Sep–Dez 2024">Sep–Dec 2024</span><div><h3>Research Intern</h3><p class="org" data-de="HEC Paris, Frankreich">HEC Paris, France</p><p data-de="Fehleranalyse von BERT-Modellen, 85 % Genauigkeit">Error analysis of BERT models, 85% accuracy</p></div></li>
+      <li><span class="when">Jan–Jul 2024</span><div><h3>Research Intern</h3><p class="org" data-de="University of Sydney, Australien">University of Sydney, Australia</p><p data-de="Automatisierte Audit-Tools: Vertrauen, Risiko, Verantwortlichkeit">Automated auditing tools: trust, risk and accountability</p></div></li>
+      <li><span class="when" data-de="Mai–Nov 2023">May–Nov 2023</span><div><h3>Research Intern</h3><p class="org" data-de="IIIT Kottayam, Indien">IIIT Kottayam, India</p><p data-de="Manipulations&shy;erkennende FPGA-Authentifizierung">Tamper-aware FPGA authentication</p></div></li>
+      <li><span class="when">Jan 2023 – Apr 2026</span><div><h3 data-de="Studentischer Forscher">Student Researcher</h3><p class="org" data-de="SRM Research Lab, Chennai, Indien">SRM Research Lab, Chennai, India</p><p data-de="Deep Learning für CT-Bildgebung und Sensorfusion">Deep learning for CT imaging and sensor fusion</p></div></li>
+    </ol>
   </div>
 </div></section>
 
@@ -253,6 +272,8 @@ rv.onclick=function(){
 /* logos: put image files in logos/ and name them here, e.g. {saarland:'saarland.svg'} */
 var LOGOS={};
 document.querySelectorAll('#places button').forEach(function(b){var f=LOGOS[b.dataset.logo];if(f){var i=new Image();i.src='logos/'+f;i.alt='';b.prepend(i)}});
+/* draw each timeline once, when it comes into view */
+(function(){var t=document.querySelectorAll('.tl');if(!('IntersectionObserver' in window))return;document.documentElement.classList.add('js');var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.25});t.forEach(function(x){o.observe(x)})})();
 /* top bar follows the section below it */
 (function(){var h=document.getElementById('hd'),r=document.getElementById('record');function u(){var b=r.getBoundingClientRect();h.classList.toggle('lt',b.top<=32&&b.bottom>32);h.classList.toggle('sc',scrollY>40)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
