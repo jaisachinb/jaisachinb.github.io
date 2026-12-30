@@ -269,7 +269,7 @@ let T = 0, last = performance.now(), fresh = true;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  const r = rec.getBoundingClientRect(); if (document.hidden || (r.top <= 0 && r.bottom >= innerHeight)) return; // covered by the light section
+  const r = rec.getBoundingClientRect(); if (document.hidden || (r.top <= 0 && r.bottom >= innerHeight)) { tag.style.opacity = tagHome.style.opacity = 0; return; } // covered by the light section
   size(); if (!still) T += dt;
   const g = target(), k = fresh || still ? 1 : 1 - Math.exp(-dt * 5.5); fresh = false;
   for (const n of ['s', 'rx', 'ry', 'ex', 'lid', 'y', 'g', 'km', 'cm', 'pr']) cur[n] = lerp(cur[n], g[n], k);
