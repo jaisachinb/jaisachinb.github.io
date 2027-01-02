@@ -229,6 +229,7 @@ drawKey(); drawSw(); drawCmp();
 // chip: scale, rotation x and y, explode, lid lift, height; g: globe
 const S = {
   hero:   { s: .86, rx: .74, ry: .62, ex: .62, lid: 2.1, y: -.35, g: 0 },
+  about:  { s: .84, rx: .5,  ry: 1.3, ex: .95, lid: 1.25,y: -.1,  g: 0 },
   key:    { s: .93, rx: 1.02,ry: .22, ex: .1,  lid: 5,   y: 0,    g: 0 },
   cost:   { s: .92, rx: .36, ry: .8,  ex: 1.15,lid: 1.05,y: .35,  g: 0 },
   labels: { s: 0,   rx: .36, ry: 1.6, ex: 1.6, lid: 1.05,y: .35,  g: 0 },

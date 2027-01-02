@@ -63,7 +63,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 .lk{background:none;border:0;padding:.55rem 0;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 .sw{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.sw button{min-height:2.9rem;padding:.4rem 1rem;border-radius:4px;border:1px solid #6b6578;background:#0b0a10b0;font-weight:600}.sw [aria-pressed=true]{background:var(--ink);color:#100d17;border-color:var(--ink)}
 #cmpMsg{min-height:3.2em}
-.res:has(li:nth-child(4)){grid-template-columns:1fr 1fr}.sw .go{background:var(--ink);color:#100d17;border-color:var(--ink)}.sw button:hover{border-color:var(--ok)}.open{margin-top:2rem;font-size:1.02rem;font-weight:600;color:var(--soft)}.roles{margin-top:.5rem;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.32;font-weight:650;font-stretch:108%;letter-spacing:-.015em}
+.res:has(li:nth-child(4)){grid-template-columns:1fr 1fr}.sw .go{background:var(--ink);color:#100d17;border-color:var(--ink)}.sw button:hover{border-color:var(--ok)}.more{margin-top:1.1rem;max-width:34rem}.more summary{cursor:pointer;font-weight:600;min-height:2.75rem;display:flex;align-items:center;gap:.6rem;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::before{content:"+";font-size:1.4rem;line-height:1;width:1rem;color:var(--ok)}.more[open] summary::before{content:"\2212"}.more li{padding:.5rem 0 .5rem 1.6rem;color:var(--soft)}
+.about h2{font-size:1.15rem;font-weight:650;color:var(--ok)}.about .st1{font-size:clamp(1.55rem,2.5vw,2.45rem);line-height:1.16;font-weight:680;font-stretch:107%;letter-spacing:-.02em;text-wrap:balance}.about p+p{font-size:1.12rem}
+.open{margin-top:2rem;font-size:1.02rem;font-weight:600;color:var(--soft)}.roles{margin-top:.5rem;font-size:clamp(1.3rem,2vw,1.75rem);line-height:1.32;font-weight:650;font-stretch:108%;letter-spacing:-.015em}
 /* map */
 .map{min-height:125vh;display:flex;align-items:center}.map .wrap{width:100%}
 .big{font-size:clamp(2.1rem,4.6vw,4.4rem);line-height:.98;font-weight:740;font-stretch:115%;letter-spacing:-.03em;text-wrap:balance}
@@ -94,10 +96,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;heigh
 .end{min-height:100vh;min-height:100svh;display:flex;align-items:center}.end .wrap{width:100%}.end .in{width:min(36rem,46vw);padding:6rem 0}.end p{margin-top:1.3rem;font-size:1.15rem}
 #em{overflow-wrap:anywhere;font-size:1.15rem;font-weight:600}#em button{font-size:.95rem;font-weight:500;margin-left:.9rem;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:.6rem 0}#em:empty{display:none}
 footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;padding-bottom:1.6rem;font-size:.94rem;color:var(--soft)}footer span{margin-right:auto}footer a{padding:.4rem 0}
-@media(max-width:1060px){.menu{display:block}.links{display:none}.open .links{display:grid;gap:0;position:absolute;left:0;right:0;top:100%;background:inherit;padding:.4rem var(--pad) 1.2rem}.open.bar{background:#14121b}.open.bar.lt{background:#eceaf0}.open .links a{padding:.75rem 0;font-size:1.15rem}}
+@media(max-width:1199px){.menu{display:block}.links{display:none}.open .links{display:grid;gap:0;position:absolute;left:0;right:0;top:100%;background:inherit;padding:.4rem var(--pad) 1.2rem}.open.bar{background:#14121b}.open.bar.lt{background:#eceaf0}.open .links a{padding:.75rem 0;font-size:1.15rem}}
 @media(max-width:859px){
  .gl .ch{padding-top:56svh;min-height:0;align-items:flex-start}.gl .ch .wrap,.gl .map .wrap,.gl .end .wrap{background:linear-gradient(transparent,rgba(11,10,16,.9) 5rem,rgba(11,10,16,.94))}.gl .ch .wrap{padding-bottom:30svh}
- .gl .ch article{display:flex;flex-direction:column}.gl .demo{order:1;margin-top:1.3rem}.ch article>p:not(.where),.ch .res{order:2}
+ .gl .ch article{display:flex;flex-direction:column}.gl .demo{order:1;margin-top:1.3rem}.ch article>p:not(.where),.ch .res,.ch .more{order:2}
  #places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1.4rem}#places button{height:100%;align-content:start}#places b{font-size:1.02rem}
  .ch article,.end .in,#places{width:auto}.ch article{padding:4.5rem 0 2rem;max-width:38rem}
  .gl .map{padding-top:50svh;min-height:0;align-items:flex-start}.gl .map .wrap{padding-top:4.5rem;padding-bottom:3rem}#globeStage{width:100%;height:56svh;bottom:auto}
@@ -113,7 +115,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
 <div class="tag" id="tagHome" aria-hidden="true">Saarbrücken</div><div class="tag" id="tag" aria-hidden="true"></div>
 <header class="bar" id="hd"><div class="wrap">
   <a class="home" href="#top">Jai Sachin Baskar</a>
-  <nav class="links" id="links"><a href="#work" data-de="Projekte">Work</a><a href="#map" data-de="Karte">Map</a><a href="#news" data-de="Aktuelles">News</a><a href="#education" data-de="Ausbildung">Education</a><a href="#experience" data-de="Erfahrung">Experience</a><a href="#publications" data-de="Publikationen">Publications</a><a href="#skills" data-de="Kompetenzen">Skills</a><a href="#contact" data-de="Kontakt">Contact</a></nav>
+  <nav class="links" id="links"><a href="#about" data-de="Über mich">About</a><a href="#work" data-de="Projekte">Work</a><a href="#map" data-de="Karte">Map</a><a href="#news" data-de="Aktuelles">News</a><a href="#education" data-de="Ausbildung">Education</a><a href="#experience" data-de="Erfahrung">Experience</a><a href="#publications" data-de="Publikationen">Publications</a><a href="#skills" data-de="Kompetenzen">Skills</a><a href="#contact" data-de="Kontakt">Contact</a></nav>
   <div class="lang" role="group" aria-label="Language"><button id="bEN" aria-pressed="true">EN</button><button id="bDE" aria-pressed="false">DE</button></div>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" data-de="Menü">Menu</button>
 </div></header>
@@ -124,6 +126,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
   <p class="sub" data-de="Offen für Stellen als Security Engineer und AI Security Engineer. M.Sc. Cybersecurity, Universität des Saarlandes. Ab Januar 2027 als Werkstudent, 20 Std./Woche, in Saarbrücken, hybrid oder vor Ort.">Open to Security Engineer and AI Security Engineer roles. M.Sc. Cybersecurity, Saarland University. Working student from January 2027, 20 h/week, in Saarbrücken, hybrid or on-site.</p>
   <div class="act"><a class="btn" href="Jai_Sachin_Baskar_CV.pdf" download data-de="Lebenslauf herunterladen ↓">Download CV ↓</a><a href="https://github.com/jaisachinb" target="_blank" rel="noopener">GitHub</a><a href="https://scholar.google.com/citations?user=L_qzpc8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a><a href="https://linkedin.com/in/jaisachin" target="_blank" rel="noopener">LinkedIn</a></div>
 </div></section>
+<section class="ch about" id="about" data-scene="about"><div class="wrap">
+    <article>
+      <h2 data-de="Über mich">About me</h2>
+      <p class="st1" data-de="Ich studiere Cybersecurity im Master an der Universität des Saarlandes und arbeite an Hardware, Apps, Privacy und KI.">I'm a cybersecurity master's student at Saarland University, working across hardware, apps, privacy and AI.</p>
+      <p data-de="In fünf Forschungspraktika in Indien, Australien und Frankreich habe ich untersucht, wie sich Chips angreifen lassen, was Apps über Nutzerdaten angeben, wie Unternehmen Technologie prüfen und wo KI-Modelle Fehler machen.">In five research internships across India, Australia and France, I've studied how chips can be attacked, what apps say about user data, how companies audit technology and where AI models make mistakes.</p>
+      <p data-de="Ich suche ab Januar 2027 eine Werkstudentenstelle in der Security.">I'm looking for a working-student role in security from January 2027.</p>
+    </article>
+</div></section>
 <section class="ch" data-scene="labels" id="work"><div class="wrap">
     <article>
       <div class="top"><h3 data-de="Sagen Apps die Wahrheit über deine Daten?">Do apps tell the truth about your data?</h3><span class="status" data-de="Paper in Vorbereitung">Paper in preparation</span></div>
@@ -132,6 +142,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
       <ul class="res"><li><b data-de="2.400+">2,400+</b> <span data-de="Apps aus beiden Stores erfasst">apps collected across both stores</span></li><li><b data-de="87 %">87%</b> <span data-de="der Apps in beiden Stores hatten widersprüchliche Labels">of apps in both stores had conflicting labels</span></li><li><b data-de="28 Mio.">28M</b> <span data-de="Rezensionen im Korpus">user reviews in the corpus</span></li><li><b data-de="0,87">0.87</b> <span data-de="PR-AUC beim Erkennen riskanter Rezensionen">PR-AUC for spotting risky reviews</span></li></ul>
       <p data-de="<b>Rolle:</b> Datenerfassung für beide Stores gebaut, das Audit durchgeführt und den Klassifikator für Rezensionen entwickelt."><b>Role:</b> built the collection pipeline for both stores, ran the audit, and built the review classifier.</p>
       <p class="meta">Python, Playwright, Pandas, PyTorch, Hugging Face</p>
+      
       <div class="demo"><p class="q" data-de="Stimmen die Angaben in beiden Stores überein?">Do the labels match in both stores?</p><div class="sw"><button type="button" id="cmp" aria-pressed="false" data-de="Labels vergleichen">Compare the labels</button></div><p class="msg" id="cmpMsg" aria-live="polite"></p></div>
     </article>
 </div></section>
@@ -142,6 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
       <p data-de="Untersucht, wie Angreifer Hardware-Abwehr wie Decoy-Logik und Power-Randomisierung umgehen könnten und mit welchem Aufwand.">A study of how attackers could get around hardware defences such as decoy logic and power randomisation, and at what cost.</p>
       <p data-de="<b>Rolle:</b> 15+ Patente und Reverse-Engineering-Methoden analysiert, Experten-Walkthroughs mit dem AMC-Framework durchgeführt und die Abwehrmaßnahmen nach Angreifer-ROI gerankt."><b>Role:</b> analysed 15+ patents and reverse-engineering methods, ran expert walkthroughs with the AMC framework, and ranked the defences by attacker ROI.</p>
       
+      <details class="more"><summary data-de="So bin ich vorgegangen">How I did it</summary><ul><li data-de="Mehr als 15 Patente und veröffentlichte Reverse-Engineering-Methoden analysiert, um zu sehen, wie sich jede Gegenmaßnahme umgehen lässt.">Analysed more than 15 patents and published reverse-engineering methods to see how each countermeasure can be bypassed.</li><li data-de="Strukturierte Experten-Walkthroughs mit dem AMC-Framework durchgeführt.">Ran structured expert walkthroughs with the AMC framework.</li><li data-de="Für jede Gegenmaßnahme Kosten und Ertrag des Angreifers geschätzt.">Estimated the attacker's cost and return on investment for each countermeasure.</li><li data-de="Eine Rangfolge erstellt, welche Abwehrmaßnahmen ihre Kosten rechtfertigen.">Ranked which defences justify their cost.</li></ul></details>
       <div class="demo"><p class="q" data-de="Schalte die Abwehr ein und sieh, was ein Angreifer noch erkennt.">Switch the defences on and see what an attacker can still read.</p><div class="sw"><button type="button" id="sw-decoy" aria-pressed="false" data-de="Decoy-Logik">Decoy logic</button><button type="button" id="sw-power" aria-pressed="false" data-de="Power-Randomisierung">Power randomisation</button></div><p class="msg" id="swMsg" aria-live="polite"></p><p class="fine" data-de="Zeigt das Prinzip, keine Messdaten.">Shows the principle, not measured data.</p></div>
     </article>
 </div></section>
@@ -153,6 +165,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
       <ul class="res"><li><b>408</b> <span data-de="Zyklen Latenz">cycles latency</span></li><li><b>1.714 W</b> <span data-de="Leistungsaufnahme">power draw</span></li></ul>
       <p data-de="<b>Rolle:</b> Einzelprojekt. Zynq-FPGA-Testumgebung, UART-Protokoll in C, AES-Kern per HLS und Bluetooth-Alarm. Paper und Patent (Nr. 202541088733)."><b>Role:</b> solo project. Zynq FPGA test setup, UART protocol in C, AES core via HLS and a Bluetooth alert. Paper and patent (No. 202541088733).</p>
       <p class="meta">C, AES, Zynq FPGA, Vivado, Vitis HLS</p>
+      <details class="more"><summary data-de="So bin ich vorgegangen">How I did it</summary><ul><li data-de="Testumgebung mit einem Xilinx-Zynq-FPGA aufgebaut.">Set up a Xilinx Zynq FPGA test environment.</li><li data-de="UART-basierte Schlüsselauthentifizierung in C mit AES-Kern umgesetzt, damit berechtigte Nutzer das Design entsperren können.">Implemented UART-based key authentication in C with an AES core, so legitimate users can unlock the design.</li><li data-de="Manipulationserkennung entworfen, die den Eigentümer in Echtzeit alarmiert, wenn Dritte den Chip zurückzuentwickeln versuchen.">Designed tamper detection that alerts the design owner in real time when a third party tries to reverse-engineer the chip.</li><li data-de="Authentifizierung und Manipulationserkennung auf der FPGA-Hardware getestet.">Tested authentication and tamper detection on the FPGA hardware.</li></ul></details>
       <div class="demo"><p class="q" id="kq" data-de="Entsperre den Chip: Bits setzen, dann senden.">Unlock the chip: set the bits, then send them.</p><div id="bits" role="group" aria-labelledby="kq"><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div><div class="sw"><button type="button" class="go" id="keySend" data-de="Schlüssel senden">Send key</button><button type="button" id="keyLoad" data-de="Richtigen Schlüssel senden">Send the correct key</button></div><p class="msg" id="keyMsg" aria-live="polite"></p><p class="fine" data-de="Das Projekt, vereinfacht mit einem 8-Bit-Schlüssel.">The project shown as a simplified 8-bit key.</p></div>
     </article>
 </div></section>
@@ -215,10 +228,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
       <li><cite>Efficient Deep Learning for Intracranial Haemorrhage Detection in CT Scans.</cite> IEEE ICOEI 2026. <span data-de="Erstautor.">First author.</span></li>
       <li><cite>Enhancing Security in Logic-Locked Systems through UART-Based Key Authentication.</cite> IEEE ICCCIT 2025. <strong>Best Paper Award.</strong></li>
       <li><cite>DeepRoadGuard: Pothole Detection Using Bayesian Fusion and Night-Vision Data.</cite> IEEE ICCDS 2025.</li>
-      <li><cite>Data Mining and Predictive Modelling for Retail Optimisation.</cite> <a href="https://arxiv.org/abs/2409.19248" target="_blank" rel="noopener">arXiv:2409.19248</a>, 2024.</li>
+      <li><cite>Integrating Data Mining and Predictive Modeling Techniques for Enhanced Retail Optimization.</cite> <a href="https://arxiv.org/abs/2409.19248" target="_blank" rel="noopener">arXiv:2409.19248</a>, 2024.</li>
     </ol>
+    <p class="pat"><a href="https://scholar.google.com/citations?user=L_qzpc8AAAAJ&amp;hl=en" target="_blank" rel="noopener" data-de="Alle Publikationen bei Google Scholar">All publications on Google Scholar</a></p>
     <h3 class="sub">Patent</h3>
     <p class="pat"><cite>UART-Based Key Authentication in a Logic-Locked System.</cite> <span data-de="Nr. 202541088733, angemeldet 2025.">No. 202541088733, filed 2025.</span></p>
+  </div>
+</div></section>
+
+<section id="awards"><div class="wrap sec">
+  <h2 data-de="Auszeichnungen">Awards</h2>
+  <div class="body">
+    <div class="rows">
+      <div class="r"><span class="when">2025</span><div><h3>IEEE Best Paper Award, ICCCIT 2025</h3><p data-de="Alleiniger Autor">Sole author</p></div></div>
+      <div class="r"><span class="when">2025</span><div><h3 data-de="Ausgewählter indischer Delegierter, Harvard HPAIR Conference">Selected Indian Delegate, Harvard HPAIR Conference</h3></div></div>
+      <div class="r"><span class="when">2024</span><div><h3>Best Research Paper Award, IEEE</h3><p>Preventing IP Theft in Integrated Circuits</p></div></div>
+      <div class="r"><span class="when">2024</span><div><h3 data-de="Zweiter Platz, Web-Development-Hackathon">Runner-up, Web Development Hackathon</h3><p>SRM University</p></div></div>
+      <div class="r"><span class="when">2023</span><div><h3 data-de="Zweiter Platz, Machine-Learning-Hackathon (Epoch)">Runner-up, Machine Learning Hackathon (Epoch)</h3><p>SRM University</p></div></div>
+      <div class="r"><span class="when">2018</span><div><h3 data-de="Goldmedaille, National Computer Science Olympiad">Gold Medal, National Computer Science Olympiad</h3></div></div>
+    </div>
   </div>
 </div></section>
 
@@ -226,11 +254,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;padding-top:1.3rem;pad
   <h2 data-de="Kompetenzen">Skills</h2>
   <div class="body">
     <dl class="skills">
-      <div><dt>Security</dt><dd data-de="Privacy-Messstudien, Bedrohungsklassifikation, Bedrohungsmodellierung, Hardware-Sicherheit, Logic locking, AES">Privacy measurement, Threat classification, Threat modelling, Hardware security, Logic locking, AES</dd></div>
+      <div><dt>Security</dt><dd data-de="Risikobewertung, Threat Modelling, Analyse von Datenschutzrisiken, Authentifizierung, Zugriffskontrolle, AES, Hardware-Sicherheit, Logic Locking, Manipulationserkennung">Security risk assessment, Threat modelling, Privacy risk analysis, Authentication, Access control, AES, Hardware security, Logic locking, Tamper detection</dd></div>
       <div><dt data-de="ML und LLMs">ML &amp; LLMs</dt><dd data-de="Python, PyTorch, Hugging Face, BERT / RoBERTa, LLMs, NLP, Textklassifikation, Deep learning">Python, PyTorch, Hugging Face, BERT / RoBERTa, LLMs, NLP, Text classification, Deep learning</dd></div>
       <div><dt data-de="Daten und Evaluation">Data &amp; evaluation</dt><dd data-de="Scraping im großen Maßstab, Datenannotation, Cross-validation, PR-AUC / ROC-AUC, Fehleranalyse, Statistik">Scraping at scale, Data annotation, Cross-validation, PR-AUC / ROC-AUC, Error analysis, Statistics</dd></div>
       <div><dt data-de="Werkzeuge">Tools</dt><dd data-de="Playwright, Pandas, NumPy, SQL, C, Linux, Git, Vivado / Vitis HLS">Playwright, Pandas, NumPy, SQL, C, Linux, Git, Vivado / Vitis HLS</dd></div>
-      <div><dt data-de="Sprachen">Languages</dt><dd data-de="Englisch, Hindi, Tamil, Deutsch (A1)">English, Hindi, Tamil, German (A1)</dd></div>
+      <div><dt data-de="Sprachen">Languages</dt><dd data-de="Englisch (C1), Deutsch (A1), Hindi und Tamil (Muttersprachen)">English (C1), German (A1), Hindi and Tamil (native)</dd></div>
     </dl>
   </div>
 </div></section>
@@ -277,6 +305,6 @@ document.querySelectorAll('#places button').forEach(function(b){var f=LOGOS[b.da
 /* top bar follows the section below it */
 (function(){var h=document.getElementById('hd'),r=document.getElementById('record');function u(){var b=r.getBoundingClientRect();h.classList.toggle('lt',b.top<=32&&b.bottom>32);h.classList.toggle('sc',scrollY>40)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
-<script type="module" src="assets/scene.js?v=5"></script>
+<script type="module" src="assets/scene.js?v=6"></script>
 </body>
 </html>
